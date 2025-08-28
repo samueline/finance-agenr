@@ -1,0 +1,141 @@
+2025-08-25 22:13:27,089 [INFO] Iniciando prueba simple...
+2025-08-25 22:13:27,092 [INFO] Creando instancia de FinanceAgent...
+2025-08-25 22:13:27,494 [ERROR] Error durante la prueba: Prompt missing required variables: {'agent_scratchpad', 'tool_names', 'tools'}
+2025-08-25 22:13:27,501 [ERROR] Traceback (most recent call last):
+  File "C:\Users\samue\Documents\django-finance\test_debug.py", line 28, in test_simple
+    agent = FinanceAgent(model_name="gemma3:1b")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\Documents\django-finance\finance_app\agents\finance_agent_ai.py", line 33, in __init__
+    self.agent = self._create_agent()
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\Documents\django-finance\finance_app\agents\finance_agent_ai.py", line 76, in _create_agent
+    agent = create_structured_chat_agent(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\structured_chat\base.py", line 285, in create_structured_chat_agent
+    raise ValueError(msg)
+ValueError: Prompt missing required variables: {'agent_scratchpad', 'tool_names', 'tools'}
+
+2025-08-25 22:14:57,754 [INFO] Iniciando prueba simple...
+2025-08-25 22:14:57,754 [INFO] Creando instancia de FinanceAgent...
+2025-08-25 22:14:58,187 [INFO] Agente creado exitosamente
+2025-08-25 22:14:58,187 [INFO] Analizando transacción de prueba...
+2025-08-25 22:15:05,753 [INFO] HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-08-25 22:15:07,955 [ERROR] Error durante la prueba: An output parsing error occurred. In order to pass this error back to the agent and have it try again, pass `handle_parsing_errors=True` to the AgentExecutor. This is the error: Could not parse LLM output: {
+"analysis": "El gasto de 50000 es considerable.  La transacción es de 'outgoing' (salir) y pertenece a la categoría 'Alimentación'.  Dado que es un gasto significativo, es importante investigar por qué se está gastando este dinero.  Podría ser que se esté gastando en un restaurante específico, o que se está gastando en una categoría de gasto que no es la más habitual.  Para ofrecer recomendaciones más específicas, necesito más contexto.  ¿Hay alguna otra información sobre este gasto? Por ejemplo, ¿cuándo se realizó este gasto? ¿Hay otros gastos similares en el pasado?",
+"recommendations": [
+"Investiga el restaurante 'Restaurante XYZ'.  ¿Es un restaurante habitual? ¿Hay algún patrón en los gastos de este restaurante?  Si es un restaurante habitual, ¿hay alguna promoción o descuento que podría estar causando este gasto?"
+]
+}
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE 
+2025-08-25 22:15:07,970 [ERROR] Traceback (most recent call last):
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\output_parsers\json.py", line 50, in parse
+    if response["action"] == "Final Answer":
+       ~~~~~~~~^^^^^^^^^^
+KeyError: 'action'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\agent.py", line 1352, in _iter_next_step
+    output = self._action_agent.plan(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\agent.py", line 455, in plan
+    for chunk in self.runnable.stream(inputs, config={"callbacks": callbacks}):
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3440, in stream
+    yield from self.transform(iter([input]), config, **kwargs)
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3426, in transform
+    yield from self._transform_stream_with_config(
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 2213, in _transform_stream_with_config
+    chunk: Output = context.run(next, iterator)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 3388, in _transform
+    yield from final_pipeline
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1448, in transform
+    yield from self.stream(final, config, **kwargs)
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1015, in stream
+    yield self.invoke(input, config, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\output_parsers\base.py", line 205, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\base.py", line 1938, in _call_with_config
+    context.run(
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\runnables\config.py", line 429, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\output_parsers\base.py", line 206, in <lambda>
+    lambda inner_input: self.parse_result([Generation(text=inner_input)]),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain_core\output_parsers\base.py", line 251, in parse_result
+    return self.parse(result[0].text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\output_parsers\json.py", line 58, in parse
+    raise OutputParserException(msg) from e
+langchain_core.exceptions.OutputParserException: Could not parse LLM output: {
+"analysis": "El gasto de 50000 es considerable.  La transacción es de 'outgoing' (salir) y pertenece a la categoría 'Alimentación'.  Dado que es un gasto significativo, es importante investigar por qué se está gastando este dinero.  Podría ser que se esté gastando en un restaurante específico, o que se está gastando en una categoría de gasto que no es la más habitual.  Para ofrecer recomendaciones más específicas, necesito más contexto.  ¿Hay alguna otra información sobre este gasto? Por ejemplo, ¿cuándo se realizó este gasto? ¿Hay otros gastos similares en el pasado?",
+"recommendations": [
+"Investiga el restaurante 'Restaurante XYZ'.  ¿Es un restaurante habitual? ¿Hay algún patrón en los gastos de este restaurante?  Si es un restaurante habitual, ¿hay alguna promoción o descuento que podría estar causando este gasto?"
+]
+}
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE 
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\samue\Documents\django-finance\test_debug.py", line 41, in test_simple
+    result = agent.analyze("Analiza este gasto y sugiere mejoras", [transaction])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\Documents\django-finance\finance_app\agents\finance_agent_ai.py", line 160, in analyze
+    return self.agent.invoke({
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\chains\base.py", line 165, in invoke
+    self._call(inputs, run_manager=run_manager)
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\agent.py", line 1625, in _call
+    next_step_output = self._take_next_step(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\agent.py", line 1325, in _take_next_step
+    list(
+  File "C:\Users\samue\anaconda3\Lib\site-packages\langchain\agents\agent.py", line 1369, in _iter_next_step
+    raise ValueError(msg) from e
+ValueError: An output parsing error occurred. In order to pass this error back to the agent and have it try again, pass `handle_parsing_errors=True` to the AgentExecutor. This is the error: Could not parse LLM output: {
+"analysis": "El gasto de 50000 es considerable.  La transacción es de 'outgoing' (salir) y pertenece a la categoría 'Alimentación'.  Dado que es un gasto significativo, es importante investigar por qué se está gastando este dinero.  Podría ser que se esté gastando en un restaurante específico, o que se está gastando en una categoría de gasto que no es la más habitual.  Para ofrecer recomendaciones más específicas, necesito más contexto.  ¿Hay alguna otra información sobre este gasto? Por ejemplo, ¿cuándo se realizó este gasto? ¿Hay otros gastos similares en el pasado?",
+"recommendations": [
+"Investiga el restaurante 'Restaurante XYZ'.  ¿Es un restaurante habitual? ¿Hay algún patrón en los gastos de este restaurante?  Si es un restaurante habitual, ¿hay alguna promoción o descuento que podría estar causando este gasto?"
+]
+}
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE 
+
+2025-08-25 22:15:57,021 [INFO] HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-08-25 22:16:08,261 [ERROR] Error durante la prueba: 'dict' object has no attribute 'content'
+2025-08-25 22:16:08,264 [ERROR] Traceback (most recent call last):
+  File "C:\Users\samue\Documents\django-finance\test_debug.py", line 50, in test_simple
+    pattern_result = agent._analyze_spending_patterns([transaction])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\Documents\django-finance\finance_app\agents\finance_agent_ai.py", line 105, in _analyze_spending_patterns
+    return response.content
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'content'
+
+2025-08-25 22:16:13,343 [INFO] HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-08-25 22:16:29,187 [ERROR] Error durante la prueba: 'dict' object has no attribute 'content'
+2025-08-25 22:16:29,196 [ERROR] Traceback (most recent call last):
+  File "C:\Users\samue\Documents\django-finance\test_debug.py", line 50, in test_simple
+    }
+      
+  File "C:\Users\samue\Documents\django-finance\finance_app\agents\finance_agent_ai.py", line 105, in _analyze_spending_patterns
+    return response.content
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'content'
+
+2025-08-25 22:16:32,537 [INFO] HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
+2025-08-25 22:16:48,293 [ERROR] Error durante la prueba: 'dict' object has no attribute 'content'
+2025-08-25 22:16:48,293 [ERROR] Traceback (most recent call last):
+  File "C:\Users\samue\Documents\django-finance\test_debug.py", line 57, in test_simple
+    pattern_result = agent._analyze_spending_patterns([transaction])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\samue\Documents\django-finance\finance_app\agents\finance_agent_ai.py", line 105, in _analyze_spending_patterns
+    return response.content
+           ^^^^^^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'content'
+
+2025-08-25 22:16:51,585 [INFO] HTTP Request: POST http://127.0.0.1:11434/api/generate "HTTP/1.1 200 OK"
